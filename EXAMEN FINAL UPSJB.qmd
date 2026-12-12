@@ -1,0 +1,124 @@
+---
+title: "Análisis estadístico de actividad física y calidad del sueño"
+format: html
+editor: visual
+---
+
+## Quarto
+
+Quarto enables you to weave together content and executable code into a finished document. To learn more about Quarto see <https://quarto.org>.
+
+## Running Code
+
+# Análisis de la base de datos
+
+```         
+
+library(readxl)
+library(dplyr)
+library(ggplot2)
+```
+
+# Importar base de datos
+
+```{datos_salud_actividad_fisica <- read.csv("C:/Users/Usuario/Downloads/datos_salud_actividad_fisica.xlsx")}
+
+datos_salud_actividad_fisica <- read.csv("C:/Users/Usuario/Downloads/datos_salud_actividad_fisica.csv")
+
+```
+
+#Crear una tabla de contingencia
+
+tabla \<- table(datos_salud_actividad_fisica$actividad_fisica,
+               datos_salud_actividad_fisica$calidad_sueno)
+
+tabla
+
+#Realizar la prueba Chi-cuadrado prueba_chi \<- chisq.test(tabla)
+
+prueba_chi
+
+#Verificar las frecuencias esperadas prueba_chi\$expected
+
+#Verificar la variable actividad física datos_salud_actividad_fisica$actividad_fisica <- factor(
+  datos_salud_actividad_fisica$actividad_fisica, levels = c("baja", "moderada", "alta") )
+
+table(datos\$actividad_fisica)
+
+#Calcular las medias de glucosa aggregate(glucosa_ayunas_mg_dl \~ actividad_fisica, data = datos, FUN = mean) #Realizar el ANOVA modelo_anova \<- aov( glucosa_ayunas_mg_dl \~ actividad_fisica, data = datos_salud_actividad_fisica )
+
+summary(modelo_anova)
+
+#Comparar los grupos TukeyHSD(modelo_anova)
+
+#Crear un gráfico de dispersión plot(datos_salud_actividad_fisica$circunferencia_abdominal_cm,
+     datos_salud_actividad_fisica$glucosa_ayunas_mg_dl, main = "Circunferencia abdominal y glucosa", xlab = "Circunferencia abdominal (cm)", ylab = "Glucosa en ayunas (mg/dL)", pch = 19)
+
+#Ajustar el modelo de regresión lineal modelo_regresion \<- lm( glucosa_ayunas_mg_dl \~ circunferencia_abdominal_cm, data = datos_salud_actividad_fisica )
+
+#Obtener los resultados summary(modelo_regresion)
+
+#Agregar la línea de regresión al gráfico
+
+abline(modelo_regresion, col = "red", lwd = 2)
+
+#Obtener la ecuación de regresión
+
+coef(modelo_regresion)
+
+#Crear la tabla de contingencia
+
+tabla_chi \<- table(datos_salud_actividad_fisica$actividad_fisica,
+                   datos_salud_actividad_fisica$calidad_sueno) tabla_chi
+
+#Aplicar la prueba
+
+Chi-cuadrado chi \<- chisq.test(tabla_chi)
+
+chi
+
+#Instalar y cargar el paquete
+
+install.packages("car") library(car)
+
+#Realizar la prueba de Levene
+
+leveneTest(glucosa_ayunas_mg_dl \~ actividad_fisica, data = datos_salud_actividad_fisica)
+
+#Ejecutar el ANOVA
+
+modelo_anova \<- aov( glucosa_ayunas_mg_dl \~ actividad_fisica, data = datos_salud_actividad_fisica )
+
+summary(modelo_anova)
+
+#Comparaciones múltiples de Tukey
+
+TukeyHSD(modelo_anova)
+
+#Ajustar el modelo modelo_simple \<- lm( glucosa_ayunas_mg_dl \~ circunferencia_abdominal_cm, data = datos_salud_actividad_fisica )
+
+#Obtener la tabla de resultados summary(modelo_simple)
+
+#Crear el gráfico plot(datos_salud_actividad_fisica$circunferencia_abdominal_cm,
+     datos_salud_actividad_fisica$glucosa_ayunas_mg_dl, xlab = "Circunferencia abdominal (cm)", ylab = "Glucosa en ayunas (mg/dL)", main = "Regresión lineal simple", pch = 19)
+
+abline(modelo_simple, col = "red", lwd = 2)
+
+#Ajustar el modelo modelo_ajustado \<- lm( glucosa_ayunas_mg_dl \~ circunferencia_abdominal_cm + edad_anios + sexo, data = datos_salud_actividad_fisica )
+
+#Obtener la tabla de resultados: summary(modelo_simple)
+
+#Crear el gráfico plot(datos_salud_actividad_fisica$circunferencia_abdominal_cm,
+     datos_salud_actividad_fisica$glucosa_ayunas_mg_dl, xlab = "Circunferencia abdominal (cm)", ylab = "Glucosa en ayunas (mg/dL)", main = "Regresión lineal simple", pch = 19)
+
+abline(modelo_simple, col = "red", lwd = 2)
+
+## Intervalo de confianza
+
+confint(modelo_simple) \# Coeficientes coef(modelo_simple) \# R cuadrado summary(modelo_simple)\$r.squared
+
+install.packages("broom") library(broom)
+
+modelo_ajustado \<- lm( glucosa_ayunas_mg_dl \~ circunferencia_abdominal_cm + edad_anios + sexo, data = datos_salud_actividad_fisica )
+
+summary(modelo_ajustado)
